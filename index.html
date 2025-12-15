@@ -1,182 +1,231 @@
-import { Tv, Popcorn, Snowflake, Calendar } from 'lucide-react';
-import { ImageWithFallback } from './components/figma/ImageWithFallback';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation: Maximum Chill - My Winter Break Plan</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #2c3e50; /* Dark Blue/Charcoal */
+            --secondary-color: #ecf0f1; /* Light Gray/Snow */
+            --accent-color: #e74c3c; /* Red/Popcorn */
+            --text-color: #333;
+            --font-main: 'Arial', sans-serif;
+            --font-headline: 'Impact', fantasy; /* For a playful cartoon feel */
+        }
 
-export default function App() {
-  const shows = [
-    {
-      title: "Regular Show",
-      description: "Following the surreal adventures of Mordecai and Rigby - pure chaotic fun!",
-      icon: "🦝",
-      episodes: "245 episodes to binge"
-    },
-    {
-      title: "Clarence",
-      description: "Wholesome childhood adventures with Clarence, Jeff, and Sumo. Nothing beats it!",
-      icon: "🌟",
-      episodes: "130 episodes of joy"
-    }
-  ];
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
 
-  const watchingSchedule = [
-    { day: "Week 1", activity: "Regular Show marathon - catch up on all the crazy moments" },
-    { day: "Week 2", activity: "Clarence episodes - reliving the simple joys of childhood" },
-    { day: "Week 3", activity: "Mix it up - alternate between both shows for variety" }
-  ];
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://picsum.photos/1200/500?random=1'); /* Placeholder image for snowy/cozy background */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
 
-  const essentials = [
-    { item: "Hot cocoa", emoji: "☕" },
-    { item: "Cozy blanket", emoji: "🛋️" },
-    { item: "Popcorn", emoji: "🍿" },
-    { item: "Zero responsibilities", emoji: "✨" }
-  ];
+        header h1 {
+            font-family: var(--font-headline);
+            font-size: 4em;
+            margin: 0;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-950 via-purple-900 to-indigo-950">
-      {/* Snowflakes decoration */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <Snowflake
-            key={i}
-            className="absolute text-white/20 animate-pulse"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 2}s`,
-              width: `${20 + Math.random() * 20}px`,
-              height: `${20 + Math.random() * 20}px`
-            }}
-          />
-        ))}
-      </div>
+        header p {
+            font-size: 1.5em;
+            margin-top: 10px;
+            font-style: italic;
+        }
 
-      <div className="relative z-10">
-        {/* Hero Section */}
-        <header className="container mx-auto px-4 py-16 text-center">
-          <div className="inline-flex items-center gap-2 bg-blue-500/20 backdrop-blur-sm px-6 py-3 rounded-full mb-6 border border-blue-400/30">
-            <Calendar className="w-5 h-5 text-blue-300" />
-            <span className="text-blue-200">Winter Break 2024-2025</span>
-          </div>
-          
-          <h1 className="text-white mb-4">
-            My Cartoon Watching Winter Break 📺
-          </h1>
-          
-          <p className="text-blue-200 max-w-2xl mx-auto mb-8">
-            This winter break is all about nostalgia, laughter, and the perfect excuse to revisit 
-            the animated classics that make everything better. Regular Show and Clarence - here we go!
-          </p>
+        .container {
+            width: 80%;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
 
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
-              <Tv className="w-5 h-5 text-purple-300" />
-              <span className="text-white">375+ Episodes</span>
-            </div>
-            <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-lg border border-white/20">
-              <Popcorn className="w-5 h-5 text-yellow-300" />
-              <span className="text-white">Unlimited Snacks</span>
-            </div>
-          </div>
+        /* --- About Section --- */
+        .about {
+            text-align: center;
+            margin-bottom: 60px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .about h2 {
+            color: var(--primary-color);
+        }
 
-          {/* Hero Image */}
-          <div className="max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
-            <ImageWithFallback
-              src="https://images.unsplash.com/photo-1606942472980-a70a972e5150?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3aW50ZXIlMjBjb3p5JTIwbGl2aW5nJTIwcm9vbXxlbnwxfHx8fDE3NjU3NzEzNzR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-              alt="Cozy winter setup"
-              className="w-full h-[400px] object-cover"
-            />
-          </div>
-        </header>
+        /* --- Lineup Section --- */
+        .lineup {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+        }
+        .lineup h2 {
+            margin-top: 0;
+            font-family: var(--font-headline);
+            color: var(--accent-color);
+        }
 
-        {/* Shows Section */}
-        <section className="container mx-auto px-4 py-16">
-          <h2 className="text-center text-white mb-12">The Star Shows 🌟</h2>
-          
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {shows.map((show, index) => (
-              <div
-                key={index}
-                className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/15 transition-all hover:scale-105 hover:shadow-2xl"
-              >
-                <div className="text-6xl mb-4">{show.icon}</div>
-                <h3 className="text-white mb-3">{show.title}</h3>
-                <p className="text-blue-200 mb-4">{show.description}</p>
-                <div className="inline-block bg-purple-500/30 px-4 py-2 rounded-full border border-purple-400/40">
-                  <span className="text-purple-200">{show.episodes}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        .shows {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin-top: 30px;
+            padding: 0 40px;
+        }
 
-        {/* Watching Schedule */}
-        <section className="container mx-auto px-4 py-16">
-          <h2 className="text-center text-white mb-12">My Binge Schedule 📅</h2>
-          
-          <div className="max-w-3xl mx-auto space-y-4">
-            {watchingSchedule.map((item, index) => (
-              <div
-                key={index}
-                className="bg-gradient-to-r from-indigo-500/20 to-purple-500/20 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-white/40 transition-all"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="bg-white/20 rounded-lg px-4 py-2 min-w-[100px] text-center">
-                    <span className="text-white">{item.day}</span>
-                  </div>
-                  <p className="text-blue-100 flex-1">{item.activity}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        .show-card {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--text-color);
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        .show-card:hover {
+            transform: translateY(-5px);
+        }
 
-        {/* Essentials Grid */}
-        <section className="container mx-auto px-4 py-16">
-          <h2 className="text-center text-white mb-12">Winter Break Essentials ❄️</h2>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-12">
-            {essentials.map((essential, index) => (
-              <div
-                key={index}
-                className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-white/20 hover:bg-white/20 transition-all"
-              >
-                <div className="text-4xl mb-3">{essential.emoji}</div>
-                <p className="text-white">{essential.item}</p>
-              </div>
-            ))}
-          </div>
+        .show-card h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+            font-size: 1.6em;
+        }
 
-          {/* Images Grid */}
-          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            <div className="rounded-2xl overflow-hidden shadow-xl border-2 border-white/20">
-              <ImageWithFallback
-                src="https://images.unsplash.com/photo-1676552053124-e8dbd747a468?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYXJ0b29ucyUyMHRlbGV2aXNpb24lMjByZXRyb3xlbnwxfHx8fDE3NjU3NzEzNzR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                alt="Retro television"
-                className="w-full h-[300px] object-cover"
-              />
-            </div>
-            <div className="rounded-2xl overflow-hidden shadow-xl border-2 border-white/20">
-              <ImageWithFallback
-                src="https://images.unsplash.com/photo-1578849278619-e73505e9610f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwb3Bjb3JuJTIwc25hY2tzJTIwY296eXxlbnwxfHx8fDE3NjU3NzEzNzR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                alt="Popcorn and snacks"
-                className="w-full h-[300px] object-cover"
-              />
-            </div>
-          </div>
-        </section>
+        /* --- Toolkit Section --- */
+        .toolkit {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
 
-        {/* Footer */}
-        <footer className="container mx-auto px-4 py-16 text-center">
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-12 max-w-3xl mx-auto border border-white/20">
-            <h3 className="text-white mb-4">Why This Winter Break Rocks 🎉</h3>
-            <p className="text-blue-200 mb-6">
-              No deadlines, no stress - just me, my favorite shows, and all the cozy vibes. 
-              Regular Show brings the laughs and unexpected chaos, while Clarence reminds me 
-              of the simple joys in life. This is exactly what winter break should be!
+        .toolkit h2 {
+            color: var(--primary-color);
+            text-align: center;
+            font-family: var(--font-headline);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .checklist li {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .checklist li span {
+            font-size: 1.5em; /* Icon size */
+            margin-right: 10px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            margin-top: 60px;
+        }
+
+        footer blockquote {
+            font-size: 1.2em;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+            font-style: italic;
+        }
+        footer .signature {
+            font-family: var(--font-headline);
+            color: var(--accent-color);
+            font-size: 1.8em;
+            display: block;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Operation: Maximum Chill</h1>
+        <p>My Winter Break Deep Dive into the Wonderful World of Cartoons.</p>
+    </header>
+
+    <div class="container">
+
+        <section class="about">
+            <h2>❄️ About the Mission</h2>
+            <p>
+                This isn't just a break; it's a **recalibration**. After a long, hectic year, my primary directive is simple: embrace the couch, perfect the snack routine, and journey back to the golden age of animated comfort. This winter, the command center (a.k.a. my living room) is dedicated to pure, unadulterated nostalgia and laughs.
             </p>
-            <div className="text-6xl">🎄📺❄️</div>
-          </div>
-        </footer>
-      </div>
+        </section>
+
+        <section class="lineup">
+            <h2>🍿 The Main Events</h2>
+            <div class="shows">
+                <div class="show-card">
+                    <h3>Regular Show (Ooooooh!)</h3>
+                    <p>The perfect blend of the mundane and the absolutely insane. Mordecai and Rigby's antics—from simple park tasks to fighting interdimensional beings—are the ideal escape. The vibe is chill, the humor is sharp, and I'm ready to figure out *why* I still love watching a blue jay and a raccoon slack off.</p>
+                </div>
+                <div class="show-card">
+                    <h3>Clarence (It's a Party!)</h3>
+                    <p>Pure, sunny, heartwarming positivity. Clarence reminds me of the simple joy of childhood and finding fun in everything. It’s the perfect antidote to the winter blues—a dose of pure optimism, awkward kid adventures, and genuine friendship.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="toolkit">
+            <h2>🛠️ Command Center Checklist</h2>
+            <ul class="checklist">
+                <li><span>👕</span> The Gear: Oversized hoodie and fuzzy slippers (mandatory).</li>
+                <li><span>🍿</span> The Fuel: An endless supply of popcorn and hot chocolate (marshmallows are non-negotiable).</li>
+                <li><span>🛋️</span> The Co-Pilot: My trusty weighted blanket for maximum comfort.</li>
+                <li><span>🎯</span> The Goal: To forget what day of the week it is.</li>
+            </ul>
+        </section>
+
     </div>
-  );
-}
+
+    <footer>
+        <blockquote>
+            "You know who else is having a great winter break? <span class="signature">M Y M O M !</span>"
+        </blockquote>
+        <p>
+            Plan in session from [Start Date] to [End Date]. You can find me on the couch.
+        </p>
+    </footer>
+
+</body>
+</html>
